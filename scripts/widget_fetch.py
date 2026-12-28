@@ -150,13 +150,13 @@ def build_fetch(root):
     logo = text("FetchLogo", "$gv(fetch_art)$", 16, "c_cpu")
     logo["text_align"] = "LEFT"
     anchor(logo, "CENTERLEFT", 12)
-    formula(logo, "text_size", '$mu(min, 18, (si(rwidth) * 0.27 - 24) / (gv(fetch_art_cols) * 0.62))$')
+    formula(logo, "text_size", '$mu(min, 18, mu(min, (si(rwidth) * 0.27 - 24) / (gv(fetch_art_cols) * 0.62), (gv(frameh) - 144) / 16))$')
     formula(logo, "paint_color", "$gv(fetch_art_color)$")
     info["viewgroup_items"].append(logo)
     license_text = (Path(__file__).resolve().parents[1] / "widget/assets/fastfetch/LICENSE.fastfetch").read_text()
     info["internal_description"] = "ASCII logos adapted from Fastfetch.\n" + license_text
     content = {"internal_type": "OverlapLayerModule", "internal_title": "FetchDetails", "viewgroup_items": []}
-    anchor(content, "TOPRIGHT", 12, 12)
+    anchor(content, "TOPRIGHT", 12, 8)
     cb = frame("FetchDetailsBounds", "$si(rwidth) * 0.7 - 36$", 224)
     formula(cb, "shape_height", "$gv(frameh) - 152$")
     content["viewgroup_items"].append(cb)
@@ -168,12 +168,16 @@ def build_fetch(root):
              ("Cores", "fetch_cores", "c_warn"), ("Uptime", "fetch_uptime", "c_disk"),
              ("Memory", "fetch_memory", "c_ram"), ("Temp", "fetch_temperature", "c_err")]
     for i, (label, global_, color) in enumerate(specs):
-        row = {"internal_type": "OverlapLayerModule", "internal_title": f"Fetch{label}Row", "viewgroup_items": [frame(f"Fetch{label}Bounds", "$si(rwidth) * 0.7 - 36$", 20)]}
+        row_bounds = frame(f"Fetch{label}Bounds", "$si(rwidth) * 0.7 - 36$", 20)
+        formula(row_bounds, "shape_height", "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$")
+        row = {"internal_type": "OverlapLayerModule", "internal_title": f"Fetch{label}Row", "viewgroup_items": [row_bounds]}
         anchor(row, "TOPLEFT")
-        formula(row, "position_offset_y", f'$28 + {i} * (gv(frameh) - 224) / 8$')
+        formula(row, "position_offset_y", f'$24 + {i} * mu(max, 18, (gv(frameh) - 220) / 8)$')
         label_node = text(f"Fetch{label}Label", "├ " + label, 14, color)
         colon = text(f"Fetch{label}Colon", ":", 14, "c_subtext")
-        value_node = text(f"Fetch{label}Value", f'$tc(ell, gv({global_}), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$', 14)
+        value_node = text(f"Fetch{label}Value", f'$tc(ell, gv({global_}), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$', 14)
+        for node_item in (label_node, colon, value_node):
+            formula(node_item, "text_size", "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$")
         anchor(label_node, "CENTERLEFT")
         anchor(colon, "CENTERLEFT", 76)
         anchor(value_node, "CENTERLEFT", 90)
@@ -183,7 +187,7 @@ def build_fetch(root):
         chip = frame(f"FetchColor{i}", "$14$", 10)
         chip.update(shape_corners=3.0, paint_color=globals_[color]["value"])
         formula(chip, "paint_color", f'$gv({color})$')
-        anchor(chip, "BOTTOMLEFT", i*19, 20)
+        anchor(chip, "BOTTOMLEFT", i*19, 4)
         content["viewgroup_items"].append(chip)
     # The Info card is intentionally free of a persistent status legend. Errors
     # remain in the cache global for diagnostics, but do not consume visual

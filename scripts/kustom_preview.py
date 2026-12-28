@@ -137,8 +137,8 @@ class Layout:
 
 class KustomRenderer:
     def __init__(self, root, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT, view="overview", state="normal", page=0):
-        if view not in VIEWS or width <= 0 or height < 376:
-            raise ValueError("Use overview/containers/info, a positive width, and height >= 376")
+        if view not in VIEWS or width <= 0 or height < 336:
+            raise ValueError("Use overview/containers/info, a positive width, and height >= 336")
         self.root, self.width, self.height = root, width, height
         self.kode = Kode(root["globals_list"], {**fixture_globals(state, page), "view": view}, width=width, height=height)
         self.font = font_metrics()

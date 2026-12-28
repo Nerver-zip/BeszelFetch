@@ -115,17 +115,17 @@ def fix_layout(root):
     header.pop("config_stacking", None)
     header.pop("config_margin", None)
     anchor(header, "TOP", y=10)
-    header["viewgroup_items"].insert(0, frame("HeaderBounds", "$si(rwidth) - 24$", 44))
-    anchor(nodes["StatusIndicator"], "CENTERLEFT", 12)
-    anchor(nodes["HostSelector"], "CENTERLEFT", 26)
+    header["viewgroup_items"].insert(0, frame("HeaderBounds", "$si(rwidth) - 36$", 44))
+    anchor(nodes["StatusIndicator"], "CENTERLEFT", 10)
+    anchor(nodes["HostSelector"], "CENTERLEFT", 24)
     nodes["HostTouchArea"].update(shape_width=100.0, shape_height=44.0)
     host = nodes["HostnameText"]
     host["text_size"] = 17.0
     font = host["text_family"]
     original = host["internal_formulas"]["text_expression"][1:-1]
     formula(host, "text_expression", f"$tc(ell, {original}, 12)$")
-    anchor(nodes["DotSep"], "CENTERLEFT", 136)
-    anchor(nodes["TimeText"], "CENTERLEFT", 148)
+    anchor(nodes["DotSep"], "CENTERLEFT", 134)
+    anchor(nodes["TimeText"], "CENTERLEFT", 146)
     for title in ("DotSep", "TimeText"):
         formula(nodes[title], "config_visible", '$if(gv(view) = "overview", ALWAYS, REMOVE)$')
     refresh = nodes["RefreshTouchTarget"]
@@ -154,16 +154,31 @@ def fix_layout(root):
     for title in ("ViewOverview", "ViewContainers", "ViewInfo"):
         anchor(nodes[title], "TOP")
 
-    # Overview Network Card: Replaces sparkline with 3 compact lines (Download, Upload, 24h volume)
+    # Overview Network Card: Responsive vertical centering & font scaling across compact (2-row) to tall (3-row) frames
     network = nodes["Inner_Network"]
     network["internal_type"] = "OverlapLayerModule"
     network.pop("config_stacking", None)
     network.pop("config_margin", None)
 
+    globals_ = root["globals_list"]
+    for name, title, expr in (
+        ("net_cw", "Network card width", "$mu(max, 150, mu(round, (si(rwidth) - 36) / 2))$"),
+        ("net_ch", "Network card height", "$(gv(frameh) - 136) / 2$"),
+        ("net_title_sz", "Network title size", "$mu(round, mu(min, 19.5, mu(max, 17, gv(net_ch) * 0.1 + 7)), 1)$"),
+        ("net_sz", "Network row text size", "$mu(round, mu(min, 16.5, mu(max, 12.5, mu(min, (gv(net_cw) - 44) / 13.2, 12.5 + (gv(net_ch) - 102) * 0.045))), 1)$"),
+        ("net_step", "Network row pitch", "$mu(round, mu(max, gv(net_sz) * 1.4, mu(min, 31, (gv(net_ch) - 38) / 4.4)), 1)$"),
+        ("net_title_gap", "Network title gap", "$mu(round, mu(max, gv(net_title_sz) * 1.38, mu(min, 38, gv(net_title_sz) * 1.32 + (gv(net_ch) - 102) * 0.14)), 1)$"),
+        ("net_top", "Network vertical start", "$mu(max, 4, mu(round, (gv(net_ch) - (gv(net_title_gap) + 3 * gv(net_step) + gv(net_sz) * 1.32)) / 2, 1))$"),
+    ):
+        globals_[name] = {"index": len(globals_), "type": "TEXT", "title": title,
+                          "value": "", "toggles": 10, "global_formula": expr}
+
     net_title = nodes["NetTitle"]
     net_title["text_size"] = 19.0
     net_title["text_expression"] = "󰀂 Network"
     anchor(net_title, "TOPLEFT", 14, 10)
+    formula(net_title, "text_size", "$gv(net_title_sz)$")
+    formula(net_title, "position_offset_y", "$gv(net_top)$")
 
     def net_text(name, expr, size=12.0, color_global="c_text"):
         item = {"internal_type": "TextModule", "internal_title": name,
@@ -171,29 +186,23 @@ def fix_layout(root):
                 "internal_globals": {"paint_color": color_global}}
         formula(item, "text_expression", expr)
         return item
-    down_lbl = net_text("NetDownLabel", "↓ Download", 13.5, "c_subtext")
-    anchor(down_lbl, "TOPLEFT", 14, 38)
-    down_expr = "$gv(rate_rx)$"
-    down_val = net_text("NetDownVal", down_expr, 14.0, "c_text")
-    anchor(down_val, "TOPRIGHT", 14, 38)
 
-    up_lbl = net_text("NetUpLabel", "↑ Upload", 13.5, "c_subtext")
-    anchor(up_lbl, "TOPLEFT", 14, 58)
-    up_expr = "$gv(rate_tx)$"
-    up_val = net_text("NetUpVal", up_expr, 14.0, "c_text")
-    anchor(up_val, "TOPRIGHT", 14, 58)
+    def net_row(idx, lbl_name, lbl_expr, lbl_size, lbl_color, val_name, val_expr, val_size, val_color, fallback_y):
+        lbl = net_text(lbl_name, lbl_expr, lbl_size, lbl_color)
+        anchor(lbl, "TOPLEFT", 14, fallback_y)
+        val = net_text(val_name, val_expr, val_size, val_color)
+        anchor(val, "TOPRIGHT", 14, fallback_y)
+        y_expr = "$gv(net_top) + gv(net_title_gap)$" if idx == 0 else f"$gv(net_top) + gv(net_title_gap) + {idx} * gv(net_step)$"
+        formula(lbl, "text_size", "$gv(net_sz) - 0.5$")
+        formula(val, "text_size", "$gv(net_sz)$")
+        formula(lbl, "position_offset_y", y_expr)
+        formula(val, "position_offset_y", y_expr)
+        return lbl, val
 
-    vol_lbl = net_text("NetVolLabel", "↓ 24h Total", 13.0, "c_muted")
-    anchor(vol_lbl, "TOPLEFT", 14, 78)
-    vol_expr = "$gv(day_rx)$"
-    vol_val = net_text("NetVolVal", vol_expr, 13.5, "c_net")
-    anchor(vol_val, "TOPRIGHT", 14, 78)
-
-    vol_up_lbl = net_text("NetVolUpLabel", "↑ 24h Total", 13.0, "c_muted")
-    anchor(vol_up_lbl, "TOPLEFT", 14, 98)
-    vol_up_expr = "$gv(day_tx)$"
-    vol_up_val = net_text("NetVolUpVal", vol_up_expr, 13.5, "c_net")
-    anchor(vol_up_val, "TOPRIGHT", 14, 98)
+    down_lbl, down_val = net_row(0, "NetDownLabel", "↓ Download", 13.5, "c_subtext", "NetDownVal", "$gv(rate_rx)$", 14.0, "c_text", 38)
+    up_lbl, up_val = net_row(1, "NetUpLabel", "↑ Upload", 13.5, "c_subtext", "NetUpVal", "$gv(rate_tx)$", 14.0, "c_text", 58)
+    vol_lbl, vol_val = net_row(2, "NetVolLabel", "↓ 24h Total", 13.0, "c_muted", "NetVolVal", "$gv(day_rx)$", 13.5, "c_net", 78)
+    vol_up_lbl, vol_up_val = net_row(3, "NetVolUpLabel", "↑ 24h Total", 13.0, "c_muted", "NetVolUpVal", "$gv(day_tx)$", 13.5, "c_net", 98)
 
     network["viewgroup_items"] = [
         frame("NetworkBounds", '$mu(max, 150, mu(round, (si(rwidth) - 36) / 2))$', 120),
@@ -338,11 +347,10 @@ def fix_layout(root):
         if key.startswith("row"):
             value["global_formula"] = value["global_formula"].replace("gv(container_page)", "gv(cpage)")
 
-    # Fill the launcher's available height, preserving a 376-unit minimum for
-    # legibility. Header/navigation remain fixed; cards and plot share the gain.
-    globals_ = root["globals_list"]
+    # Fill the launcher's available height down to 2-row allocations (336 min).
+    # Header/navigation remain fixed; cards and container/info rows adapt cleanly.
     globals_["frameh"] = {"index": len(globals_), "type": "TEXT", "value": "376", "toggles": 10,
-                         "global_formula": "$mu(max, 376, si(rheight))$"}
+                         "global_formula": "$mu(max, 336, si(rheight))$"}
     for title in ("LayoutBounds", "CardBackground", "CardBorder"):
         target = next(n for n in walk(root) if n.get("internal_title") == title)
         formula(target, "shape_height", "$gv(frameh)$")
@@ -356,3 +364,11 @@ def fix_layout(root):
         formula(target, "shape_height", "$gv(frameh) - 128$")
     for i, row in enumerate(rows):
         formula(row, "position_offset_y", f'$20 + {i} * (gv(frameh) - 171) / 5$')
+        for item in walk(row):
+            ititle = item.get("internal_title", "")
+            if ititle in (f"RowBg_{i}", f"RowBorder_{i}"):
+                formula(item, "shape_height", "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$")
+            elif ititle in (f"RowLeft_{i}Bounds", f"RowRight_{i}Bounds"):
+                formula(item, "shape_height", "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$")
+            elif ititle.startswith(f"BadgeBounds_{i}_"):
+                formula(item, "shape_height", "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$")

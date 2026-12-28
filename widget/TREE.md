@@ -28,7 +28,8 @@ Root / Beszel Monitor
 ```
 
 Views are mutually exclusive via `gv(view)`: `overview`, `containers`,
-`info`. The root height is `max(376, si(rheight))`; header and navigation
-retain accessible touch targets while body spacing expands.
+`info`. The root height is `max(336, si(rheight))`; header and navigation
+retain accessible touch targets while body spacing adapts from compact 2-row
+allocations up to tall 3-row frames.
 There are no metric chips, range controls, SVG paths or history bars.
 The remaining daily history cache exists only to integrate network volume.

@@ -91,7 +91,7 @@ class PreviewTests(unittest.TestCase):
 
     def test_fallback_states_sizes_and_docker_pages(self):
         for state in STATES:
-            for width, height in ((480, 376), (660, 424), (720, 440)):
+            for width, height in ((480, 336), (480, 376), (665, 341), (660, 424), (720, 440), (665, 523)):
                 for view in VIEWS:
                     _, svg = self.render(view, state, width=width, height=height)
                     self.assertEqual(svg.attrib['viewBox'], f'0 0 {width} {height}')
@@ -100,6 +100,67 @@ class PreviewTests(unittest.TestCase):
             self.assertIn(f'Page {page + 1} / 3', ''.join(svg.itertext()))
         _, empty = self.render('containers', 'empty')
         self.assertIn('No containers', ''.join(empty.itertext()))
+
+    def test_network_card_centers_vertically_and_scales_without_collision(self):
+        for width, height in ((480, 336), (480, 376), (665, 341), (660, 424), (665, 523)):
+            renderer, _ = self.render('overview', width=width, height=height)
+            card_x, card_y, card_w, card_h = renderer.positions['NetworkBounds']
+            title_y = renderer.positions['NetTitle'][1]
+            rows = [
+                ('NetDownLabel', 'NetDownVal'),
+                ('NetUpLabel', 'NetUpVal'),
+                ('NetVolLabel', 'NetVolVal'),
+                ('NetVolUpLabel', 'NetVolUpVal'),
+            ]
+            prev_bottom = title_y + renderer.positions['NetTitle'][3]
+            for lbl_name, val_name in rows:
+                lx, ly, lw, lh = renderer.positions[lbl_name]
+                vx, vy, vw, vh = renderer.positions[val_name]
+                self.assertGreaterEqual(ly, prev_bottom - 0.5, (width, height, lbl_name))
+                self.assertLess(lx + lw, vx, (width, height, lbl_name, val_name))
+                self.assertGreaterEqual(vx + vw, lx + lw)
+                prev_bottom = max(ly + lh, vy + vh)
+            top_pad = title_y - card_y
+            bot_pad = (card_y + card_h) - prev_bottom
+            self.assertGreaterEqual(top_pad, 3.5, (width, height))
+            self.assertGreaterEqual(bot_pad, 3.5, (width, height))
+            self.assertLessEqual(abs(top_pad - bot_pad), 4.0, (width, height, top_pad, bot_pad))
+        tall_renderer, _ = self.render('overview', width=665, height=523)
+        compact_renderer, _ = self.render('overview', width=480, height=376)
+        self.assertGreater(tall_renderer.kode.gv('net_sz'), compact_renderer.kode.gv('net_sz'))
+
+    def test_outer_corner_controls_clear_android_rounded_widget_mask(self):
+        import math
+        r_out = 46.0  # Observed Android 16 / OneUI 8.5 system widget corner clip in Kustom units
+        for width, height in ((480, 336), (665, 341), (660, 424), (665, 523)):
+            renderer, _ = self.render('overview', width=width, height=height)
+            nodes = {n.get('internal_title'): n for n in walk(self.root)}
+            rx, ry, rw, rh = renderer.positions['RefreshArea']
+            r_in = float(nodes['RefreshArea']['shape_corners'])
+            dx, dy = width - (rx + rw), ry
+            clearance = r_out - (math.hypot(r_out - dx - r_in, r_out - dy - r_in) + r_in)
+            self.assertGreater(clearance, 4.0, (width, height, clearance))
+            for tab_title, side in (('TabOverview', 'left'), ('TabInfo', 'right')):
+                tx, ty, tw, th = renderer.positions[tab_title]
+                t_r = float(nodes[tab_title]['viewgroup_items'][0]['shape_corners'])
+                tdx = tx if side == 'left' else width - (tx + tw)
+                tdy = height - (ty + th)
+                t_clear = r_out - (math.hypot(r_out - tdx - t_r, r_out - tdy - t_r) + t_r)
+                self.assertGreater(t_clear, 4.0, (width, height, tab_title, t_clear))
+
+    def test_compact_two_row_docker_and_info_rows_do_not_overlap(self):
+        for width, height in ((480, 336), (665, 341)):
+            c_renderer, _ = self.render('containers', width=width, height=height)
+            for i in range(4):
+                _, y0, _, h0 = c_renderer.positions[f'RowBg_{i}']
+                _, y1, _, _ = c_renderer.positions[f'RowBg_{i + 1}']
+                self.assertLessEqual(y0 + h0, y1, (width, height, i))
+            i_renderer, _ = self.render('info', width=width, height=height)
+            labels = ('OS', 'Kernel', 'CPU', 'GPU', 'Cores', 'Uptime', 'Memory', 'Temp')
+            for a, b in zip(labels, labels[1:]):
+                _, y0, _, h0 = i_renderer.positions[f'Fetch{a}Label']
+                _, y1, _, _ = i_renderer.positions[f'Fetch{b}Label']
+                self.assertLessEqual(y0 + h0, y1 + 0.5, (width, height, a, b))
 
     def test_unsupported_modules_and_bindings_fail_explicitly(self):
         for mutate in (lambda n: n.update(internal_type='UnsupportedModule'),
