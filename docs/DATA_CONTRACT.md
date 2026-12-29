@@ -274,12 +274,16 @@ a separate latest sample; failed setup requests do not seed another host.
 Daily totals integrate available rates over observed time intervals capped at
 1200 seconds per aggregate and clipped to the current 24h window. The chunked
 accumulator covers the standard 72-record daily window across 6 chunks of 12
-intervals without runtime `fl()` loops. Rates are normalized to MiB/s and
-published in `net_24h_rx/tx` as plain TEXT numeric values in MiB, preventing
-32-bit integer overflow (which occurs at 2 GiB when accumulating raw bytes,
-now extending headroom up to 2 PiB). UI formatting auto-scales smoothly across
-KiB, MiB, GiB, and TiB (`day_rx/tx`). Legacy `stats.nr/ns` (already in MiB/s)
-is integrated directly when `stats.b` is absent.
+intervals materialized inside `fetch_history` / `refresh_beszel` Flow actions
+(28 lightweight steps, zero runtime `fl()` loops, and zero UI-time JSON
+parsing). Each chunk normalizes B/s samples to KiB/s before scaling to MiB
+(`* 1.171875`) and rounds to 4 decimals so totals avoid both 32-bit integer
+overflow (> 2 GiB) and Java `E-` scientific notation on low rates (< 1 KiB/s).
+Grand totals are stored in `net_24h_rx/tx` as plain TEXT numeric values in MiB
+(pre-seeded from `day_json` on generation) and preserved on fetch failure
+(`day_ok != 1`). UI formatting (`day_rx/tx`) reads those plain globals in O(1)
+and auto-scales across KiB, MiB, GiB, and TiB. Legacy `stats.nr/ns` (already in
+MiB/s) is integrated directly when `stats.b` is absent.
 There is no `day_n >= 70` gate. Even one usable sample contributes; empty
 history displays `0 KiB`. Positive estimates carry `≈`; these are rate
 integrals, not exact interface counter deltas, and sparse data undercounts

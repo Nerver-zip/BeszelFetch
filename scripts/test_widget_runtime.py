@@ -92,16 +92,41 @@ class RuntimeTests(unittest.TestCase):
             tx, rx = seed_totals(data)
             self.assertAlmostEqual(number(k.gv("net_24h_rx")), rx, delta=0.05)
             self.assertAlmostEqual(number(k.gv("net_24h_tx")), tx, delta=0.05)
-            for name in ("net_24h_rx", "net_24h_tx"):
-                self.assertIn("global_formula", self.root["globals_list"][name])
+            for name in ("net_24h_rx", "net_24h_tx", *(f"drx{i}" for i in range(6)), *(f"dtx{i}" for i in range(6))):
+                self.assertNotIn("global_formula", self.root["globals_list"][name])
         for response in ("", "not-json", '{"code":401}', '{"code":503}'):
             base_data = records(count=5)
-            k = self.context(day_json=json.dumps(base_data))
+            k = self.run_flow("fetch_history", self.context(), [json.dumps(base_data)])
             expected_rx = k.gv("net_24h_rx")
             expected_tx = k.gv("net_24h_tx")
             self.run_flow("fetch_history", k, [response])
             self.assertEqual(k.gv("net_24h_rx"), expected_rx)
             self.assertEqual(k.gv("net_24h_tx"), expected_tx)
+
+    def test_daily_ui_formulas_do_not_parse_json_and_handle_mib_range(self):
+        # UI formatting must read materialized totals without touching day_json.
+        for key in ("day_rx", "day_tx"):
+            expr = self.root["globals_list"][key]["global_formula"]
+            self.assertNotIn("tc(json", expr)
+            self.assertNotIn("drx", expr)
+            self.assertNotIn("dtx", expr)
+        # Realistic m910q upload (~609 MiB) and very low idle rates (< 1 KiB/s)
+        # must never emit blank ("≈  MiB"), zero ("≈ 0 MiB"), or E- notation.
+        for tx_bps, rx_bps, expected_tx in (
+            (7390, 92000, "≈ 608.9 MiB"),
+            (100, 200, "≈ 8.2 MiB"),
+        ):
+            payload = records(count=72)
+            for rec in payload["items"]:
+                rec["stats"]["b"] = [tx_bps, rx_bps]
+            k = self.run_flow("fetch_history", self.context(), [json.dumps(payload)])
+            self.assertNotIn("E", str(k.gv("net_24h_tx")))
+            self.assertNotIn("e", str(k.gv("net_24h_tx")))
+            self.assertEqual(k.gv("day_tx"), expected_tx)
+        for empty_val in ("", "0"):
+            k = self.context(net_24h_rx=empty_val, net_24h_tx=empty_val)
+            self.assertEqual(k.gv("day_rx"), "0 KiB")
+            self.assertEqual(k.gv("day_tx"), "0 KiB")
 
     def test_preferred_load_and_zero(self):
         for values, period, expected in (([2,.5,1],"5m",.5), ([2,"",1],"15m",1),
@@ -190,7 +215,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_optional_missing_and_malformed(self):
         for payload in ('{"items":[]}', '{}', 'not-json'):
-            k = self.context(latest=payload, sys_json=payload, day_json=payload)
+            k = self.context(latest=payload, sys_json=payload, day_json=payload, net_24h_rx="0", net_24h_tx="0")
             for name in ("temp_fmt", "ram_fmt", "disk_fmt", "buffer_fmt", "swap_fmt", "up_fmt"):
                 self.assertEqual(k.gv(name), "N/A", name)
             for name in ("rate_rx", "rate_tx"):
@@ -212,8 +237,9 @@ class RuntimeTests(unittest.TestCase):
             for i in range(count):
                 stamp = NOW - (count-i)*1200
                 items.append({"created": dt.datetime.fromtimestamp(stamp, dt.timezone.utc).isoformat(),
-                              "stats": {"b": [1024, 2048]}})
-            k = self.context(day_json=json.dumps({"items": items}))
+                              "stats": {"cpu": 5, "b": [1024, 2048]}})
+            payload = {"page": 1, "perPage": 500, "totalItems": count, "items": items}
+            k = self.run_flow("fetch_history", self.context(), [json.dumps(payload)])
             self.assertAlmostEqual(number(k.gv("net_24h_rx")), (count*1200*2048)/1048576, delta=0.05)
             self.assertAlmostEqual(number(k.gv("net_24h_tx")), (count*1200*1024)/1048576, delta=0.05)
             self.assertNotIn("—", k.gv("day_rx"))
@@ -223,7 +249,7 @@ class RuntimeTests(unittest.TestCase):
         data = records(count=3)
         for record in data["items"]:
             record["stats"]["b"] = [100, 200]
-        k = self.context(day_json=json.dumps(data))
+        k = self.run_flow("fetch_history", self.context(), [json.dumps(data)])
         self.assertLessEqual(number(k.gv("net_24h_rx")), round((3*1200*200)/1048576, 2))
         self.assertNotIn("ds1", self.root["globals_list"])
 
@@ -260,17 +286,21 @@ class RuntimeTests(unittest.TestCase):
 
     def test_daily_traffic_above_2gib_scales_and_decreases(self):
         """Verify new MiB-scaled accumulator handles > 2 GiB, > 1 TiB, and sliding window reduction."""
-        # 1. Realistic 24h traffic from m910q (85592 B/s rx -> ~6.9 GiB in 24h)
-        m910q_items = [{"stats": {"b": [20780, 85592]}}] * 72
-        k = self.context(day_json=json.dumps({"items": m910q_items}))
+        def make_payload(pairs):
+            return json.dumps({
+                "page": 1, "perPage": 500, "totalItems": len(pairs),
+                "items": [{"created": "2026-09-07T20:00:00Z", "stats": {"cpu": 5, "b": list(pair)}} for pair in pairs],
+            })
+
+        # 1. Realistic 24h traffic from m910q (85592 B/s rx -> ~6.9 GiB in 24h, 20780 B/s tx -> ~1.7 GiB)
+        k = self.run_flow("fetch_history", self.context(), [make_payload([(20780, 85592)] * 72)])
         # Total Rx: 85592 * 1200 * 72 / 1048576 = 7052.56 MiB (~6.89 GiB)
         self.assertGreater(number(k.gv("net_24h_rx")), 2048)  # Well above 2 GiB in MiB
         self.assertEqual(k.gv("day_rx"), "≈ 6.9 GiB")  # Displays actual GiB, not 2 GiB!
 
         # 2. Heavy 15 GiB transfer
         rate_15gib = (15 * 1024 * 1048576) / (72 * 1200)  # 15 GiB across 24h in B/s
-        items_15g = [{"stats": {"b": [1000, rate_15gib]}}] * 72
-        k_15g = self.context(day_json=json.dumps({"items": items_15g}))
+        k_15g = self.run_flow("fetch_history", self.context(), [make_payload([(1000, rate_15gib)] * 72)])
         self.assertEqual(k_15g.gv("day_rx"), "≈ 15 GiB")
 
         # 3. Terabyte scale: 1.5 TiB and 2.5 TiB display correctly with TiB unit
@@ -284,14 +314,14 @@ class RuntimeTests(unittest.TestCase):
 
         # 4. Sliding window decreases when older traffic rolls out
         # T0: Burst of 50 MB/s for first 24 samples (8 hours), then 100 KB/s for 48 samples
-        burst_items = [{"stats": {"b": [1000, 50000000]}}] * 24 + [{"stats": {"b": [1000, 100000]}}] * 48
-        k_burst = self.context(day_json=json.dumps({"items": burst_items}))
+        burst_pairs = [(1000, 50000000)] * 24 + [(1000, 100000)] * 48
+        k_burst = self.run_flow("fetch_history", self.context(), [make_payload(burst_pairs)])
         rx_burst = number(k_burst.gv("net_24h_rx"))
         self.assertGreater(rx_burst, 100000)  # > 100 GiB
 
         # T1: 8 hours later, burst has completely rolled out of the 72-sample 24h window
-        idle_items = [{"stats": {"b": [1000, 100000]}}] * 72
-        k_idle = self.context(day_json=json.dumps({"items": idle_items}))
+        idle_pairs = [(1000, 100000)] * 72
+        k_idle = self.run_flow("fetch_history", self.context(), [make_payload(idle_pairs)])
         rx_idle = number(k_idle.gv("net_24h_rx"))
         self.assertLess(rx_idle, rx_burst)
         self.assertLess(rx_idle, 10000)  # ~8 GiB
