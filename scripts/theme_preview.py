@@ -138,14 +138,14 @@ def main():
     parser.add_argument("--theme", help="Render only this theme ID")
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "dist/theme-preview.html")
     parser.add_argument("--width", type=int, default=DEFAULT_WIDTH, help="Widget width in Kustom units")
-    parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="Widget height in Kustom units (minimum 376)")
+    parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="Widget height in Kustom units (minimum 336)")
     parser.add_argument("--view", choices=(*VIEWS, "all"), default="all")
     parser.add_argument("--state", choices=STATES, default="normal")
     parser.add_argument("--page", type=int, default=0, help="Initial Docker page, zero based")
     parser.add_argument("--svg-dir", type=Path, help="Also export three standalone SVGs per theme with embedded font")
     args = parser.parse_args()
-    if args.width < 1 or args.height < 376:
-        parser.error("width must be positive and height must be at least 376 Kustom units")
+    if args.width < 1 or args.height < 336:
+        parser.error("width must be positive and height must be at least 336 Kustom units")
     themes = [resolve_theme(args.theme)] if args.theme else [resolve_theme(t["id"]) for t in list_themes()]
     generate_html_gallery(themes, args.output, args.width, args.height, args.state, args.view, args.page)
     if args.svg_dir:

@@ -9,7 +9,7 @@
       "shape_type": "RECT",
       "shape_width": 640.0,
       "shape_height": 376.0,
-      "shape_corners": 22.0,
+      "shape_corners": 30.0,
       "paint_color": "#D91E1E2E",
       "internal_globals": {
         "paint_color": "c_base"
@@ -47,7 +47,7 @@
       "shape_type": "RECT",
       "shape_width": 640.0,
       "shape_height": 376.0,
-      "shape_corners": 22.0,
+      "shape_corners": 30.0,
       "paint_style": "STROKE",
       "stroke_width": 0.0,
       "paint_color": "#00000000",
@@ -92,7 +92,7 @@
               "shape_height": 44.0,
               "paint_color": "#00000000",
               "internal_formulas": {
-                "shape_width": "$si(rwidth) - 24$"
+                "shape_width": "$si(rwidth) - 36$"
               },
               "internal_toggles": {
                 "shape_width": 10
@@ -111,12 +111,12 @@
               "internal_toggles": {
                 "paint_color": 10
               },
-              "position_padding_left": 12.0,
+              "position_padding_left": 10.0,
               "position_padding_right": 0.0,
               "position_padding_top": 0.0,
               "position_padding_bottom": 0.0,
               "position_anchor": "CENTERLEFT",
-              "position_offset_x": 12.0,
+              "position_offset_x": 10.0,
               "position_offset_y": 0.0
             },
             {
@@ -159,12 +159,12 @@
                   }
                 }
               ],
-              "position_padding_left": 26.0,
+              "position_padding_left": 24.0,
               "position_padding_right": 0.0,
               "position_padding_top": 0.0,
               "position_padding_bottom": 0.0,
               "position_anchor": "CENTERLEFT",
-              "position_offset_x": 26.0,
+              "position_offset_x": 24.0,
               "position_offset_y": 0.0
             },
             {
@@ -177,12 +177,12 @@
               "internal_globals": {
                 "paint_color": "c_muted"
               },
-              "position_padding_left": 136.0,
+              "position_padding_left": 134.0,
               "position_padding_right": 0.0,
               "position_padding_top": 0.0,
               "position_padding_bottom": 0.0,
               "position_anchor": "CENTERLEFT",
-              "position_offset_x": 136.0,
+              "position_offset_x": 134.0,
               "position_offset_y": 0.0,
               "internal_formulas": {
                 "config_visible": "$if(gv(view) = \"overview\", ALWAYS, REMOVE)$",
@@ -213,12 +213,12 @@
                 "config_visible": 10,
                 "paint_color": 10
               },
-              "position_padding_left": 148.0,
+              "position_padding_left": 146.0,
               "position_padding_right": 0.0,
               "position_padding_top": 0.0,
               "position_padding_bottom": 0.0,
               "position_anchor": "CENTERLEFT",
-              "position_offset_x": 148.0,
+              "position_offset_x": 146.0,
               "position_offset_y": 0.0
             },
             {
@@ -238,7 +238,7 @@
                   "shape_type": "RECT",
                   "shape_width": 44.0,
                   "shape_height": 44.0,
-                  "shape_corners": 10.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FF3C344F",
                   "internal_globals": {
                     "paint_color": "c_selected"
@@ -256,7 +256,7 @@
                   "shape_type": "RECT",
                   "shape_width": 44.0,
                   "shape_height": 44.0,
-                  "shape_corners": 10.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FFCBA6F7",
                   "internal_globals": {
                     "paint_color": "c_accent"
@@ -477,7 +477,7 @@
                   "shape_type": "RECT",
                   "shape_width": 44.0,
                   "shape_height": 44.0,
-                  "shape_corners": 10.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FF3C344F",
                   "internal_globals": {
                     "paint_color": "c_selected"
@@ -495,7 +495,7 @@
                   "shape_type": "RECT",
                   "shape_width": 44.0,
                   "shape_height": 44.0,
-                  "shape_corners": 10.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FFCBA6F7",
                   "internal_globals": {
                     "paint_color": "c_accent"
@@ -1266,9 +1266,15 @@
                               "position_offset_x": 14.0,
                               "position_offset_y": 10.0,
                               "internal_formulas": {
+                                "text_size": "$gv(net_title_sz)$",
+                                "position_offset_y": "$gv(net_top)$",
+                                "position_padding_top": "$gv(net_top)$",
                                 "paint_color": "$gv(c_net_text)$"
                               },
                               "internal_toggles": {
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               }
                             },
@@ -1283,10 +1289,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "↓ Download",
+                                "text_size": "$gv(net_sz) - 0.5$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap)$",
                                 "paint_color": "$gv(c_subtext)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 14.0,
@@ -1309,10 +1321,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "$gv(rate_rx)$",
+                                "text_size": "$gv(net_sz)$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap)$",
                                 "paint_color": "$gv(c_text)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 0.0,
@@ -1335,10 +1353,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "↑ Upload",
+                                "text_size": "$gv(net_sz) - 0.5$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 1 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 1 * gv(net_step)$",
                                 "paint_color": "$gv(c_subtext)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 14.0,
@@ -1361,10 +1385,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "$gv(rate_tx)$",
+                                "text_size": "$gv(net_sz)$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 1 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 1 * gv(net_step)$",
                                 "paint_color": "$gv(c_text)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 0.0,
@@ -1387,10 +1417,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "↓ 24h Total",
+                                "text_size": "$gv(net_sz) - 0.5$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 2 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 2 * gv(net_step)$",
                                 "paint_color": "$gv(c_muted)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 14.0,
@@ -1413,10 +1449,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "$gv(day_rx)$",
+                                "text_size": "$gv(net_sz)$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 2 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 2 * gv(net_step)$",
                                 "paint_color": "$gv(c_net_text)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 0.0,
@@ -1439,10 +1481,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "↑ 24h Total",
+                                "text_size": "$gv(net_sz) - 0.5$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 3 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 3 * gv(net_step)$",
                                 "paint_color": "$gv(c_muted)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 14.0,
@@ -1465,10 +1513,16 @@
                               },
                               "internal_formulas": {
                                 "text_expression": "$gv(day_tx)$",
+                                "text_size": "$gv(net_sz)$",
+                                "position_offset_y": "$gv(net_top) + gv(net_title_gap) + 3 * gv(net_step)$",
+                                "position_padding_top": "$gv(net_top) + gv(net_title_gap) + 3 * gv(net_step)$",
                                 "paint_color": "$gv(c_net_text)$"
                               },
                               "internal_toggles": {
                                 "text_expression": 10,
+                                "text_size": 10,
+                                "position_offset_y": 10,
+                                "position_padding_top": 10,
                                 "paint_color": 10
                               },
                               "position_padding_left": 0.0,
@@ -1707,10 +1761,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_mantle)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -1729,10 +1785,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_surface0)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -1749,10 +1807,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) - 232$"
+                            "shape_width": "$si(rwidth) - 232$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -1846,10 +1906,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$164$"
+                            "shape_width": "$164$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           },
                           "fx_mask": "CLIP_ALL"
                         },
@@ -1866,10 +1928,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$70$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -1926,10 +1990,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$86$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2013,10 +2079,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_mantle)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2035,10 +2103,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_surface0)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2055,10 +2125,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) - 232$"
+                            "shape_width": "$si(rwidth) - 232$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -2152,10 +2224,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$164$"
+                            "shape_width": "$164$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           },
                           "fx_mask": "CLIP_ALL"
                         },
@@ -2172,10 +2246,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$70$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2232,10 +2308,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$86$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2319,10 +2397,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_mantle)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2341,10 +2421,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_surface0)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2361,10 +2443,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) - 232$"
+                            "shape_width": "$si(rwidth) - 232$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -2458,10 +2542,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$164$"
+                            "shape_width": "$164$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           },
                           "fx_mask": "CLIP_ALL"
                         },
@@ -2478,10 +2564,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$70$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2538,10 +2626,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$86$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2625,10 +2715,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_mantle)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2647,10 +2739,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_surface0)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2667,10 +2761,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) - 232$"
+                            "shape_width": "$si(rwidth) - 232$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -2764,10 +2860,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$164$"
+                            "shape_width": "$164$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           },
                           "fx_mask": "CLIP_ALL"
                         },
@@ -2784,10 +2882,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$70$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2844,10 +2944,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$86$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -2931,10 +3033,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_mantle)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2953,10 +3057,12 @@
                       },
                       "internal_formulas": {
                         "shape_width": "$si(rwidth) - 36$",
+                        "shape_height": "$mu(min, 36, mu(floor, (gv(frameh) - 171) / 5) - 3)$",
                         "paint_color": "$gv(c_surface0)$"
                       },
                       "internal_toggles": {
                         "shape_width": 10,
+                        "shape_height": 10,
                         "paint_color": 10
                       }
                     },
@@ -2973,10 +3079,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) - 232$"
+                            "shape_width": "$si(rwidth) - 232$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3070,10 +3178,12 @@
                           "shape_height": 32.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$164$"
+                            "shape_width": "$164$",
+                            "shape_height": "$mu(min, 32, mu(floor, (gv(frameh) - 171) / 5) - 5)$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           },
                           "fx_mask": "CLIP_ALL"
                         },
@@ -3090,10 +3200,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$70$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -3150,10 +3262,12 @@
                               "paint_color": "#FF313244",
                               "internal_formulas": {
                                 "shape_width": "$86$",
+                                "shape_height": "$mu(min, 28, mu(floor, (gv(frameh) - 171) / 5) - 9)$",
                                 "paint_color": "$gv(c_surface0)$"
                               },
                               "internal_toggles": {
                                 "shape_width": 10,
+                                "shape_height": 10,
                                 "paint_color": 10
                               },
                               "shape_corners": 6.0,
@@ -3304,7 +3418,7 @@
                   "internal_formulas": {
                     "paint_color": "$gv(fetch_art_color)$",
                     "text_expression": "$gv(fetch_art)$",
-                    "text_size": "$mu(min, 18, (si(rwidth) * 0.27 - 24) / (gv(fetch_art_cols) * 0.62))$"
+                    "text_size": "$mu(min, 18, mu(min, (si(rwidth) * 0.27 - 24) / (gv(fetch_art_cols) * 0.62), (gv(frameh) - 144) / 16))$"
                   },
                   "internal_toggles": {
                     "paint_color": 10,
@@ -3378,10 +3492,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3395,10 +3511,12 @@
                             "paint_color": "c_cpu_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_cpu_text)$"
+                            "paint_color": "$gv(c_cpu_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3419,10 +3537,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3435,7 +3555,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchOSValue",
-                          "text_expression": "$tc(ell, gv(fetch_os_line), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_os_line), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3444,11 +3564,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_os_line), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_os_line), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -3467,8 +3589,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 0 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 0 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 0 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 0 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -3487,10 +3609,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3504,10 +3628,12 @@
                             "paint_color": "c_net_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_net_text)$"
+                            "paint_color": "$gv(c_net_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3528,10 +3654,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3544,7 +3672,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchKernelValue",
-                          "text_expression": "$tc(ell, gv(fetch_kernel), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_kernel), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3553,11 +3681,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_kernel), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_kernel), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -3576,8 +3706,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 1 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 1 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 1 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 1 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -3596,10 +3726,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3613,10 +3745,12 @@
                             "paint_color": "c_peach_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_peach_text)$"
+                            "paint_color": "$gv(c_peach_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3637,10 +3771,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3653,7 +3789,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchCPUValue",
-                          "text_expression": "$tc(ell, gv(fetch_cpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_cpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3662,11 +3798,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_cpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_cpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -3685,8 +3823,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 2 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 2 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 2 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 2 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -3705,10 +3843,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3722,10 +3862,12 @@
                             "paint_color": "c_ok_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_ok_text)$"
+                            "paint_color": "$gv(c_ok_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3746,10 +3888,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3762,7 +3906,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchGPUValue",
-                          "text_expression": "$tc(ell, gv(fetch_gpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_gpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3771,11 +3915,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_gpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_gpu), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -3794,8 +3940,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 3 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 3 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 3 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 3 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -3814,10 +3960,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3831,10 +3979,12 @@
                             "paint_color": "c_warn_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_warn_text)$"
+                            "paint_color": "$gv(c_warn_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3855,10 +4005,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3871,7 +4023,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchCoresValue",
-                          "text_expression": "$tc(ell, gv(fetch_cores), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_cores), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3880,11 +4032,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_cores), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_cores), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -3903,8 +4057,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 4 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 4 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 4 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 4 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -3923,10 +4077,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -3940,10 +4096,12 @@
                             "paint_color": "c_disk_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_disk_text)$"
+                            "paint_color": "$gv(c_disk_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -3964,10 +4122,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -3980,7 +4140,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchUptimeValue",
-                          "text_expression": "$tc(ell, gv(fetch_uptime), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_uptime), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -3989,11 +4149,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_uptime), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_uptime), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -4012,8 +4174,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 5 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 5 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 5 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 5 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -4032,10 +4194,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -4049,10 +4213,12 @@
                             "paint_color": "c_ram_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_ram_text)$"
+                            "paint_color": "$gv(c_ram_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -4073,10 +4239,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -4089,7 +4257,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchMemoryValue",
-                          "text_expression": "$tc(ell, gv(fetch_memory), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_memory), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -4098,11 +4266,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_memory), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_memory), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -4121,8 +4291,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 6 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 6 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 6 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 6 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -4141,10 +4311,12 @@
                           "shape_height": 20.0,
                           "paint_color": "#00000000",
                           "internal_formulas": {
-                            "shape_width": "$si(rwidth) * 0.7 - 36$"
+                            "shape_width": "$si(rwidth) * 0.7 - 36$",
+                            "shape_height": "$mu(min, 20, mu(max, 18, mu(floor, (gv(frameh) - 220) / 8)))$"
                           },
                           "internal_toggles": {
-                            "shape_width": 10
+                            "shape_width": 10,
+                            "shape_height": 10
                           }
                         },
                         {
@@ -4158,10 +4330,12 @@
                             "paint_color": "c_err_text"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_err_text)$"
+                            "paint_color": "$gv(c_err_text)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 0.0,
                           "position_padding_right": 0.0,
@@ -4182,10 +4356,12 @@
                             "paint_color": "c_subtext"
                           },
                           "internal_formulas": {
-                            "paint_color": "$gv(c_subtext)$"
+                            "paint_color": "$gv(c_subtext)$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
-                            "paint_color": 10
+                            "paint_color": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 76.0,
                           "position_padding_right": 0.0,
@@ -4198,7 +4374,7 @@
                         {
                           "internal_type": "TextModule",
                           "internal_title": "FetchTempValue",
-                          "text_expression": "$tc(ell, gv(fetch_temperature), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$",
+                          "text_expression": "$tc(ell, gv(fetch_temperature), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
                           "text_family": "kfile://org.kustom.provider/fonts/JetBrainsMonoNerdFont.ttf",
                           "text_size": 14.0,
                           "paint_color": "#FFCDD6F4",
@@ -4207,11 +4383,13 @@
                           },
                           "internal_formulas": {
                             "paint_color": "$gv(c_text)$",
-                            "text_expression": "$tc(ell, gv(fetch_temperature), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 7.2)))$"
+                            "text_expression": "$tc(ell, gv(fetch_temperature), mu(max, 12, mu(floor, (si(rwidth) * 0.7 - 130) / 8.4)))$",
+                            "text_size": "$mu(round, mu(min, 15, mu(max, 13.5, 13.5 + (gv(frameh) - 340) * 0.008)), 1)$"
                           },
                           "internal_toggles": {
                             "paint_color": 10,
-                            "text_expression": 10
+                            "text_expression": 10,
+                            "text_size": 10
                           },
                           "position_padding_left": 90.0,
                           "position_padding_right": 0.0,
@@ -4230,8 +4408,8 @@
                       "position_offset_x": 0.0,
                       "position_offset_y": 0.0,
                       "internal_formulas": {
-                        "position_offset_y": "$28 + 7 * (gv(frameh) - 224) / 8$",
-                        "position_padding_top": "$28 + 7 * (gv(frameh) - 224) / 8$"
+                        "position_offset_y": "$24 + 7 * mu(max, 18, (gv(frameh) - 220) / 8)$",
+                        "position_padding_top": "$24 + 7 * mu(max, 18, (gv(frameh) - 220) / 8)$"
                       },
                       "internal_toggles": {
                         "position_offset_y": 10,
@@ -4257,10 +4435,10 @@
                       "position_padding_left": 0.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 0.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4281,10 +4459,10 @@
                       "position_padding_left": 19.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 19.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4305,10 +4483,10 @@
                       "position_padding_left": 38.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 38.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4329,10 +4507,10 @@
                       "position_padding_left": 57.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 57.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4353,10 +4531,10 @@
                       "position_padding_left": 76.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 76.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4377,10 +4555,10 @@
                       "position_padding_left": 95.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 95.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4401,10 +4579,10 @@
                       "position_padding_left": 114.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 114.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     },
                     {
                       "internal_type": "ShapeModule",
@@ -4425,19 +4603,19 @@
                       "position_padding_left": 133.0,
                       "position_padding_right": 0.0,
                       "position_padding_top": 0.0,
-                      "position_padding_bottom": 20.0,
+                      "position_padding_bottom": 4.0,
                       "position_anchor": "BOTTOMLEFT",
                       "position_offset_x": 133.0,
-                      "position_offset_y": 20.0
+                      "position_offset_y": 4.0
                     }
                   ],
                   "position_padding_left": 0.0,
                   "position_padding_right": 12.0,
-                  "position_padding_top": 12.0,
+                  "position_padding_top": 8.0,
                   "position_padding_bottom": 0.0,
                   "position_anchor": "TOPRIGHT",
                   "position_offset_x": 12.0,
-                  "position_offset_y": 12.0
+                  "position_offset_y": 8.0
                 }
               ],
               "position_padding_left": 0.0,
@@ -4487,7 +4665,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FF3C344F",
                   "internal_formulas": {
                     "shape_width": "$mu(round, (si(rwidth) - 48) / 3)$",
@@ -4506,7 +4684,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_style": "STROKE",
                   "stroke_width": 1.2,
                   "paint_color": "#FFCBA6F7",
@@ -4558,7 +4736,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FF3C344F",
                   "internal_formulas": {
                     "shape_width": "$mu(round, (si(rwidth) - 48) / 3)$",
@@ -4577,7 +4755,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_style": "STROKE",
                   "stroke_width": 1.2,
                   "paint_color": "#FFCBA6F7",
@@ -4634,7 +4812,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_color": "#FF3C344F",
                   "internal_formulas": {
                     "shape_width": "$mu(round, (si(rwidth) - 48) / 3)$",
@@ -4653,7 +4831,7 @@
                   "shape_type": "RECT",
                   "shape_width": 105.0,
                   "shape_height": 46.0,
-                  "shape_corners": 12.0,
+                  "shape_corners": 22.0,
                   "paint_style": "STROKE",
                   "stroke_width": 1.2,
                   "paint_color": "#FFCBA6F7",

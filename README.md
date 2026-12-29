@@ -27,9 +27,10 @@
 - **Catppuccin Mocha Default**: Preserves the signature high-contrast, OLED-friendly aesthetic with deep translucent cards when no theme is specified.
 - **Interactive Setup Wizard**: Terminal wizard with arrow-key theme selection, live TrueColor ANSI swatches, and zero runtime overhead.
 - **Three Interactive Tabbed Views**:
-  - **Overview**: Circular gauges for CPU, RAM, Disk, Load Average, Temperature, and Network I/O rates + 24-hour total traffic.
+  - **Overview**: Circular gauges for CPU, RAM, Disk, Load Average, Temperature, and a responsive Network card (live I/O rates + 24-hour totals) that centers and scales cleanly across compact 2-row and tall 3-row launcher frames.
   - **Docker Containers**: Live container list with real-time status dots (🟢 running / 🔴 stopped or unhealthy), CPU %, RAM usage, and ◀ Prev / Next ▶ pagination.
   - **System Info (Fastfetch)**: Distro-specific ASCII art (Arch, Debian, Ubuntu, Fedora, Alpine, etc.), Kernel, CPU model, Core/Thread counts, Uptime, and terminal ANSI color blocks.
+- **Android 12+ Concentric Geometry**: Circular refresh action and pill bottom navigation tabs stay clear of system-enforced rounded widget corners across `4×2` and `4×3` grid allocations.
 - **Multi-Host Switching**: Tap the hostname in the header bar to cycle seamlessly through all registered homelab servers.
 - **Zero-Loss Caching**: Temporary network dropouts never blank your screen; last-known metrics are preserved with a visual status indicator.
 - **Works with KWGT Free & Pro**: Fully importable via clipboard without purchasing KWGT Pro.
