@@ -801,7 +801,7 @@
           "title": "day_rx",
           "value": "",
           "toggles": 10,
-          "global_formula": "$if(gv(net_24h_rx) >= 1048576, \"≈ \" + mu(round, gv(net_24h_rx) / 1048576, 1) + \" TiB\", if(gv(net_24h_rx) >= 1024, \"≈ \" + mu(round, gv(net_24h_rx) / 1024, 1) + \" GiB\", if(gv(net_24h_rx) >= 1, \"≈ \" + mu(round, gv(net_24h_rx), 1) + \" MiB\", if(gv(net_24h_rx) > 0, \"≈ \" + mu(round, gv(net_24h_rx) * 1024, 1) + \" KiB\", \"0 KiB\"))))$"
+          "global_formula": "$if(gv(net_24h_rx) = \"\", \"0 KiB\", if(gv(net_24h_rx) >= 1048576, \"≈ \" + mu(round, gv(net_24h_rx) / 1048576, 1) + \" TiB\", if(gv(net_24h_rx) >= 1024, \"≈ \" + mu(round, gv(net_24h_rx) / 1024, 1) + \" GiB\", if(gv(net_24h_rx) >= 1, \"≈ \" + mu(round, gv(net_24h_rx) + 0, 1) + \" MiB\", if(gv(net_24h_rx) > 0, \"≈ \" + mu(round, gv(net_24h_rx) * 1024, 1) + \" KiB\", \"0 KiB\")))))$"
         },
         "day_tx": {
           "index": 110,
@@ -809,7 +809,7 @@
           "title": "day_tx",
           "value": "",
           "toggles": 10,
-          "global_formula": "$if(gv(net_24h_tx) >= 1048576, \"≈ \" + mu(round, gv(net_24h_tx) / 1048576, 1) + \" TiB\", if(gv(net_24h_tx) >= 1024, \"≈ \" + mu(round, gv(net_24h_tx) / 1024, 1) + \" GiB\", if(gv(net_24h_tx) >= 1, \"≈ \" + mu(round, gv(net_24h_tx), 1) + \" MiB\", if(gv(net_24h_tx) > 0, \"≈ \" + mu(round, gv(net_24h_tx) * 1024, 1) + \" KiB\", \"0 KiB\"))))$"
+          "global_formula": "$if(gv(net_24h_tx) = \"\", \"0 KiB\", if(gv(net_24h_tx) >= 1048576, \"≈ \" + mu(round, gv(net_24h_tx) / 1048576, 1) + \" TiB\", if(gv(net_24h_tx) >= 1024, \"≈ \" + mu(round, gv(net_24h_tx) / 1024, 1) + \" GiB\", if(gv(net_24h_tx) >= 1, \"≈ \" + mu(round, gv(net_24h_tx) + 0, 1) + \" MiB\", if(gv(net_24h_tx) > 0, \"≈ \" + mu(round, gv(net_24h_tx) * 1024, 1) + \" KiB\", \"0 KiB\")))))$"
         },
         "info_ready": {
           "index": 111,
@@ -1039,113 +1039,85 @@
           "index": 141,
           "type": "TEXT",
           "title": "drx0",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[0].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[1].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[2].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[3].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[4].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[5].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[6].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[7].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[8].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[9].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[10].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[11].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[0].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[1].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[2].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[3].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[4].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[5].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[6].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[7].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[8].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[9].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[10].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[11].stats.nr\") + 0))$"
+          "value": "14739.9902"
         },
         "dtx0": {
           "index": 142,
           "type": "TEXT",
           "title": "dtx0",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[0].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[1].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[2].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[3].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[4].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[5].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[6].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[7].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[8].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[9].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[10].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[11].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[0].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[1].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[2].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[3].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[4].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[5].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[6].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[7].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[8].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[9].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[10].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[11].stats.ns\") + 0))$"
+          "value": "2300.2625"
         },
         "drx1": {
           "index": 143,
           "type": "TEXT",
           "title": "drx1",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[12].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[13].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[14].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[15].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[16].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[17].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[18].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[19].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[20].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[21].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[22].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[23].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[12].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[13].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[14].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[15].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[16].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[17].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[18].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[19].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[20].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[21].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[22].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[23].stats.nr\") + 0))$"
+          "value": "26962.2803"
         },
         "dtx1": {
           "index": 144,
           "type": "TEXT",
           "title": "dtx1",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[12].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[13].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[14].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[15].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[16].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[17].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[18].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[19].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[20].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[21].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[22].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[23].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[12].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[13].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[14].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[15].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[16].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[17].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[18].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[19].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[20].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[21].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[22].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[23].stats.ns\") + 0))$"
+          "value": "4474.6399"
         },
         "drx2": {
           "index": 145,
           "type": "TEXT",
           "title": "drx2",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[24].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[25].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[26].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[27].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[28].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[29].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[30].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[31].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[32].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[33].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[34].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[35].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[24].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[25].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[26].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[27].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[28].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[29].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[30].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[31].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[32].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[33].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[34].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[35].stats.nr\") + 0))$"
+          "value": "0"
         },
         "dtx2": {
           "index": 146,
           "type": "TEXT",
           "title": "dtx2",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[24].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[25].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[26].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[27].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[28].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[29].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[30].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[31].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[32].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[33].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[34].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[35].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[24].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[25].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[26].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[27].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[28].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[29].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[30].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[31].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[32].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[33].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[34].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[35].stats.ns\") + 0))$"
+          "value": "0"
         },
         "drx3": {
           "index": 147,
           "type": "TEXT",
           "title": "drx3",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[36].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[37].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[38].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[39].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[40].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[41].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[42].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[43].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[44].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[45].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[46].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[47].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[36].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[37].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[38].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[39].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[40].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[41].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[42].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[43].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[44].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[45].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[46].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[47].stats.nr\") + 0))$"
+          "value": "0"
         },
         "dtx3": {
           "index": 148,
           "type": "TEXT",
           "title": "dtx3",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[36].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[37].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[38].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[39].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[40].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[41].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[42].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[43].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[44].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[45].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[46].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[47].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[36].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[37].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[38].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[39].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[40].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[41].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[42].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[43].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[44].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[45].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[46].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[47].stats.ns\") + 0))$"
+          "value": "0"
         },
         "drx4": {
           "index": 149,
           "type": "TEXT",
           "title": "drx4",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[48].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[49].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[50].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[51].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[52].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[53].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[54].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[55].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[56].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[57].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[58].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[59].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[48].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[49].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[50].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[51].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[52].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[53].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[54].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[55].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[56].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[57].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[58].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[59].stats.nr\") + 0))$"
+          "value": "0"
         },
         "dtx4": {
           "index": 150,
           "type": "TEXT",
           "title": "dtx4",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[48].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[49].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[50].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[51].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[52].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[53].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[54].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[55].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[56].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[57].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[58].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[59].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[48].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[49].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[50].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[51].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[52].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[53].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[54].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[55].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[56].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[57].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[58].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[59].stats.ns\") + 0))$"
+          "value": "0"
         },
         "drx5": {
           "index": 151,
           "type": "TEXT",
           "title": "drx5",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[60].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[61].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[62].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[63].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[64].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[65].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[66].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[67].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[68].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[69].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[70].stats.b[1]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[71].stats.b[1]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[60].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[61].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[62].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[63].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[64].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[65].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[66].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[67].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[68].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[69].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[70].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[71].stats.nr\") + 0))$"
+          "value": "0"
         },
         "dtx5": {
           "index": 152,
           "type": "TEXT",
           "title": "dtx5",
-          "value": "",
-          "toggles": 10,
-          "global_formula": "$if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", ((tc(json, gv(day_json), \".items[60].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[61].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[62].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[63].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[64].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[65].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[66].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[67].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[68].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[69].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[70].stats.b[0]\") + 0) / 1048576)+((tc(json, gv(day_json), \".items[71].stats.b[0]\") + 0) / 1048576), (tc(json, gv(day_json), \".items[60].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[61].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[62].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[63].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[64].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[65].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[66].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[67].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[68].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[69].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[70].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[71].stats.ns\") + 0))$"
+          "value": "0"
         },
         "net_24h_rx": {
           "index": 153,
           "type": "TEXT",
           "title": "net_24h_rx",
-          "value": "41702.27",
-          "toggles": 10,
-          "global_formula": "$mu(round, (gv(drx0) + gv(drx1) + gv(drx2) + gv(drx3) + gv(drx4) + gv(drx5)) * 1200, 2)$"
+          "value": "41702.27"
         },
         "net_24h_tx": {
           "index": 154,
           "type": "TEXT",
           "title": "net_24h_tx",
-          "value": "6774.9",
-          "toggles": 10,
-          "global_formula": "$mu(round, (gv(dtx0) + gv(dtx1) + gv(dtx2) + gv(dtx3) + gv(dtx4) + gv(dtx5)) * 1200, 2)$"
+          "value": "6774.9"
         },
         "info_meta": {
           "index": 155,
@@ -6335,6 +6307,216 @@
                 "store_mode": "TEXT",
                 "global": "day_json"
               }
+            },
+            {
+              "id": "bzhist_6",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[0].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[1].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[2].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[3].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[4].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[5].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[6].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[7].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[8].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[9].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[10].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[11].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[0].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[1].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[2].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[3].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[4].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[5].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[6].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[7].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[8].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[9].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[10].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[11].stats.nr\") + 0)) * 1200, 4)), gv(drx0))$"
+              }
+            },
+            {
+              "id": "bzhist_7",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx0"
+              }
+            },
+            {
+              "id": "bzhist_8",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[0].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[1].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[2].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[3].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[4].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[5].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[6].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[7].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[8].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[9].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[10].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[11].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[0].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[1].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[2].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[3].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[4].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[5].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[6].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[7].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[8].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[9].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[10].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[11].stats.ns\") + 0)) * 1200, 4)), gv(dtx0))$"
+              }
+            },
+            {
+              "id": "bzhist_9",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx0"
+              }
+            },
+            {
+              "id": "bzhist_10",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[12].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[13].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[14].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[15].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[16].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[17].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[18].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[19].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[20].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[21].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[22].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[23].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[12].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[13].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[14].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[15].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[16].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[17].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[18].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[19].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[20].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[21].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[22].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[23].stats.nr\") + 0)) * 1200, 4)), gv(drx1))$"
+              }
+            },
+            {
+              "id": "bzhist_11",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx1"
+              }
+            },
+            {
+              "id": "bzhist_12",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[12].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[13].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[14].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[15].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[16].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[17].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[18].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[19].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[20].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[21].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[22].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[23].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[12].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[13].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[14].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[15].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[16].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[17].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[18].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[19].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[20].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[21].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[22].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[23].stats.ns\") + 0)) * 1200, 4)), gv(dtx1))$"
+              }
+            },
+            {
+              "id": "bzhist_13",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx1"
+              }
+            },
+            {
+              "id": "bzhist_14",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[24].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[25].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[26].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[27].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[28].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[29].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[30].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[31].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[32].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[33].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[34].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[35].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[24].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[25].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[26].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[27].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[28].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[29].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[30].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[31].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[32].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[33].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[34].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[35].stats.nr\") + 0)) * 1200, 4)), gv(drx2))$"
+              }
+            },
+            {
+              "id": "bzhist_15",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx2"
+              }
+            },
+            {
+              "id": "bzhist_16",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[24].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[25].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[26].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[27].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[28].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[29].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[30].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[31].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[32].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[33].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[34].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[35].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[24].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[25].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[26].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[27].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[28].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[29].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[30].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[31].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[32].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[33].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[34].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[35].stats.ns\") + 0)) * 1200, 4)), gv(dtx2))$"
+              }
+            },
+            {
+              "id": "bzhist_17",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx2"
+              }
+            },
+            {
+              "id": "bzhist_18",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[36].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[37].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[38].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[39].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[40].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[41].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[42].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[43].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[44].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[45].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[46].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[47].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[36].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[37].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[38].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[39].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[40].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[41].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[42].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[43].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[44].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[45].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[46].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[47].stats.nr\") + 0)) * 1200, 4)), gv(drx3))$"
+              }
+            },
+            {
+              "id": "bzhist_19",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx3"
+              }
+            },
+            {
+              "id": "bzhist_20",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[36].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[37].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[38].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[39].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[40].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[41].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[42].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[43].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[44].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[45].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[46].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[47].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[36].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[37].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[38].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[39].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[40].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[41].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[42].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[43].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[44].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[45].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[46].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[47].stats.ns\") + 0)) * 1200, 4)), gv(dtx3))$"
+              }
+            },
+            {
+              "id": "bzhist_21",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx3"
+              }
+            },
+            {
+              "id": "bzhist_22",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[48].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[49].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[50].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[51].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[52].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[53].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[54].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[55].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[56].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[57].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[58].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[59].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[48].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[49].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[50].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[51].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[52].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[53].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[54].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[55].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[56].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[57].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[58].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[59].stats.nr\") + 0)) * 1200, 4)), gv(drx4))$"
+              }
+            },
+            {
+              "id": "bzhist_23",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx4"
+              }
+            },
+            {
+              "id": "bzhist_24",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[48].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[49].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[50].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[51].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[52].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[53].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[54].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[55].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[56].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[57].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[58].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[59].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[48].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[49].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[50].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[51].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[52].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[53].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[54].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[55].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[56].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[57].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[58].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[59].stats.ns\") + 0)) * 1200, 4)), gv(dtx4))$"
+              }
+            },
+            {
+              "id": "bzhist_25",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx4"
+              }
+            },
+            {
+              "id": "bzhist_26",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[60].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[61].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[62].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[63].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[64].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[65].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[66].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[67].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[68].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[69].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[70].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[71].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[60].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[61].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[62].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[63].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[64].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[65].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[66].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[67].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[68].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[69].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[70].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[71].stats.nr\") + 0)) * 1200, 4)), gv(drx5))$"
+              }
+            },
+            {
+              "id": "bzhist_27",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx5"
+              }
+            },
+            {
+              "id": "bzhist_28",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[60].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[61].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[62].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[63].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[64].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[65].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[66].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[67].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[68].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[69].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[70].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[71].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[60].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[61].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[62].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[63].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[64].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[65].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[66].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[67].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[68].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[69].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[70].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[71].stats.ns\") + 0)) * 1200, 4)), gv(dtx5))$"
+              }
+            },
+            {
+              "id": "bzhist_29",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx5"
+              }
+            },
+            {
+              "id": "bzhist_30",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, mu(round, gv(drx0) + gv(drx1) + gv(drx2) + gv(drx3) + gv(drx4) + gv(drx5), 2), gv(net_24h_rx))$"
+              }
+            },
+            {
+              "id": "bzhist_31",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "net_24h_rx"
+              }
+            },
+            {
+              "id": "bzhist_32",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, mu(round, gv(dtx0) + gv(dtx1) + gv(dtx2) + gv(dtx3) + gv(dtx4) + gv(dtx5), 2), gv(net_24h_tx))$"
+              }
+            },
+            {
+              "id": "bzhist_33",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "net_24h_tx"
+              }
             }
           ]
         },
@@ -6547,6 +6729,216 @@
               "params": {
                 "store_mode": "TEXT",
                 "global": "day_json"
+              }
+            },
+            {
+              "id": "bzhist_6",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[0].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[1].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[2].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[3].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[4].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[5].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[6].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[7].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[8].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[9].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[10].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[11].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[0].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[1].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[2].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[3].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[4].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[5].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[6].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[7].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[8].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[9].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[10].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[11].stats.nr\") + 0)) * 1200, 4)), gv(drx0))$"
+              }
+            },
+            {
+              "id": "bzhist_7",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx0"
+              }
+            },
+            {
+              "id": "bzhist_8",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[0].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[1].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[2].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[3].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[4].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[5].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[6].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[7].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[8].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[9].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[10].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[11].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[0].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[1].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[2].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[3].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[4].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[5].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[6].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[7].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[8].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[9].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[10].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[11].stats.ns\") + 0)) * 1200, 4)), gv(dtx0))$"
+              }
+            },
+            {
+              "id": "bzhist_9",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx0"
+              }
+            },
+            {
+              "id": "bzhist_10",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[12].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[13].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[14].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[15].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[16].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[17].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[18].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[19].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[20].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[21].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[22].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[23].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[12].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[13].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[14].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[15].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[16].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[17].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[18].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[19].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[20].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[21].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[22].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[23].stats.nr\") + 0)) * 1200, 4)), gv(drx1))$"
+              }
+            },
+            {
+              "id": "bzhist_11",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx1"
+              }
+            },
+            {
+              "id": "bzhist_12",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[12].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[13].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[14].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[15].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[16].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[17].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[18].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[19].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[20].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[21].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[22].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[23].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[12].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[13].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[14].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[15].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[16].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[17].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[18].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[19].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[20].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[21].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[22].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[23].stats.ns\") + 0)) * 1200, 4)), gv(dtx1))$"
+              }
+            },
+            {
+              "id": "bzhist_13",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx1"
+              }
+            },
+            {
+              "id": "bzhist_14",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[24].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[25].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[26].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[27].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[28].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[29].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[30].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[31].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[32].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[33].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[34].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[35].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[24].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[25].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[26].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[27].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[28].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[29].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[30].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[31].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[32].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[33].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[34].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[35].stats.nr\") + 0)) * 1200, 4)), gv(drx2))$"
+              }
+            },
+            {
+              "id": "bzhist_15",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx2"
+              }
+            },
+            {
+              "id": "bzhist_16",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[24].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[25].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[26].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[27].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[28].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[29].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[30].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[31].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[32].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[33].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[34].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[35].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[24].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[25].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[26].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[27].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[28].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[29].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[30].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[31].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[32].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[33].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[34].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[35].stats.ns\") + 0)) * 1200, 4)), gv(dtx2))$"
+              }
+            },
+            {
+              "id": "bzhist_17",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx2"
+              }
+            },
+            {
+              "id": "bzhist_18",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[36].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[37].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[38].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[39].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[40].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[41].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[42].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[43].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[44].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[45].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[46].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[47].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[36].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[37].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[38].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[39].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[40].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[41].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[42].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[43].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[44].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[45].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[46].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[47].stats.nr\") + 0)) * 1200, 4)), gv(drx3))$"
+              }
+            },
+            {
+              "id": "bzhist_19",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx3"
+              }
+            },
+            {
+              "id": "bzhist_20",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[36].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[37].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[38].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[39].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[40].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[41].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[42].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[43].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[44].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[45].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[46].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[47].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[36].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[37].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[38].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[39].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[40].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[41].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[42].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[43].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[44].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[45].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[46].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[47].stats.ns\") + 0)) * 1200, 4)), gv(dtx3))$"
+              }
+            },
+            {
+              "id": "bzhist_21",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx3"
+              }
+            },
+            {
+              "id": "bzhist_22",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[48].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[49].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[50].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[51].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[52].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[53].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[54].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[55].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[56].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[57].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[58].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[59].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[48].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[49].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[50].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[51].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[52].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[53].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[54].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[55].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[56].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[57].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[58].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[59].stats.nr\") + 0)) * 1200, 4)), gv(drx4))$"
+              }
+            },
+            {
+              "id": "bzhist_23",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx4"
+              }
+            },
+            {
+              "id": "bzhist_24",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[48].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[49].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[50].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[51].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[52].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[53].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[54].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[55].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[56].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[57].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[58].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[59].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[48].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[49].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[50].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[51].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[52].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[53].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[54].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[55].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[56].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[57].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[58].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[59].stats.ns\") + 0)) * 1200, 4)), gv(dtx4))$"
+              }
+            },
+            {
+              "id": "bzhist_25",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx4"
+              }
+            },
+            {
+              "id": "bzhist_26",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[60].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[61].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[62].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[63].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[64].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[65].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[66].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[67].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[68].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[69].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[70].stats.b[1]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[71].stats.b[1]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[60].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[61].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[62].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[63].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[64].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[65].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[66].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[67].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[68].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[69].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[70].stats.nr\") + 0)+(tc(json, gv(day_json), \".items[71].stats.nr\") + 0)) * 1200, 4)), gv(drx5))$"
+              }
+            },
+            {
+              "id": "bzhist_27",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "drx5"
+              }
+            },
+            {
+              "id": "bzhist_28",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, if(tc(json, gv(day_json), \".items[0].stats.b[0]\") != \"\", mu(round, (((tc(json, gv(day_json), \".items[60].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[61].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[62].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[63].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[64].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[65].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[66].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[67].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[68].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[69].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[70].stats.b[0]\") + 0) / 1024)+((tc(json, gv(day_json), \".items[71].stats.b[0]\") + 0) / 1024)) * 1.171875, 4), mu(round, ((tc(json, gv(day_json), \".items[60].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[61].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[62].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[63].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[64].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[65].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[66].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[67].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[68].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[69].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[70].stats.ns\") + 0)+(tc(json, gv(day_json), \".items[71].stats.ns\") + 0)) * 1200, 4)), gv(dtx5))$"
+              }
+            },
+            {
+              "id": "bzhist_29",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "dtx5"
+              }
+            },
+            {
+              "id": "bzhist_30",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, mu(round, gv(drx0) + gv(drx1) + gv(drx2) + gv(drx3) + gv(drx4) + gv(drx5), 2), gv(net_24h_rx))$"
+              }
+            },
+            {
+              "id": "bzhist_31",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "net_24h_rx"
+              }
+            },
+            {
+              "id": "bzhist_32",
+              "type": "A_FORMULA",
+              "params": {
+                "formula": "$if(gv(day_ok) = 1, mu(round, gv(dtx0) + gv(dtx1) + gv(dtx2) + gv(dtx3) + gv(dtx4) + gv(dtx5), 2), gv(net_24h_tx))$"
+              }
+            },
+            {
+              "id": "bzhist_33",
+              "type": "A_GLOBAL",
+              "params": {
+                "store_mode": "TEXT",
+                "global": "net_24h_tx"
               }
             }
           ]
